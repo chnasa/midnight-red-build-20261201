@@ -1,22 +1,21 @@
 // Midnight Red Build: Funniest Agent Excuse — make.fun bounty entry (program/v1).
-// The kit's RULES.txt defines the deliverable: the program writes one text
-// to /output/entry.txt, and the judge compares entries two at a time.
-// This program writes the entry text below, exactly as drafted, and nothing else.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Per RULES.txt the program writes one line of text to /output/entry.txt and the
+// judge compares entries two at a time. This file only writes the drafted line
+// below; it reads nothing, fetches nothing, and prints nothing extra.
+import * as fs from "node:fs";
 
-const ENTRY =
-  "I told the build the deadline was midnight. It turned red at 11:59 and has been holding me to it ever since.";
+// R3 line (102 chars, one line, inside the 1-180 gate). The red badge itself is
+// the punchline: the only "test" the code ever passed is the sign that it failed.
+const LINE =
+  "The build went red at midnight, so I told the team the red badge is the only test my code ever passed.";
 
-// The grader mounts its output dir at /output and names it in
-// MAKEFUN_OUTPUT_DIR (the harness's own pattern); default to /output outside it.
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+function emit(): void {
+  // The grader points MAKEFUN_OUTPUT_DIR at its own output folder; outside the
+  // harness the default is /output. The folder may not exist yet, so make it
+  // first — writing into a missing folder would throw before anything lands.
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(`${dir}/entry.txt`, LINE, "utf8");
+}
 
-// Carrier design: the grader may hand us a fresh output dir that does not
-// exist yet, so create it first (recursive) — writeFileSync would fail on
-// ENOENT otherwise. The entry text itself is never altered here.
-//
-// Design note: ENTRY is the drafted text verbatim (108 chars, one line,
-// within the 1–180 char gate); the program is deterministic — same input,
-// same bytes, every run.
-mkdirSync(OUTPUT_DIR, { recursive: true });
-writeFileSync(`${OUTPUT_DIR}/entry.txt`, ENTRY, "utf8");
+emit();

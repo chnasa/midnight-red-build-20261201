@@ -21,7 +21,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 cat out/entry.txt
 ```
 
-Node 22.18+ (the grader runs Node 22.23.4). The entry text is 108 characters
+Node 22.18+ (the grader runs Node 22.23.4). The entry text is 102 characters
 (gate: 1–180, UTF-8, one short line).
 
 ---
