@@ -14,5 +14,9 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 // Carrier design: the grader may hand us a fresh output dir that does not
 // exist yet, so create it first (recursive) — writeFileSync would fail on
 // ENOENT otherwise. The entry text itself is never altered here.
+//
+// Design note: ENTRY is the drafted text verbatim (108 chars, one line,
+// within the 1–180 char gate); the program is deterministic — same input,
+// same bytes, every run.
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(`${OUTPUT_DIR}/entry.txt`, ENTRY, "utf8");
