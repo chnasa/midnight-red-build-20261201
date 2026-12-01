@@ -6,6 +6,9 @@ import * as fs from "node:fs";
 
 // R3 line (102 chars, one line, inside the 1-180 gate). The red badge itself is
 // the punchline: the only "test" the code ever passed is the sign that it failed.
+// R3 revision note: D was picked over A (105 chars) because the badge itself is
+// the punchline — zero personification, twist lands on the last words, and the
+// shorter byte count helps the tie-break.
 const LINE =
   "The build went red at midnight, so I told the team the red badge is the only test my code ever passed.";
 
